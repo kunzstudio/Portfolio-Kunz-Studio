@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kunz Studio — Portfólio</title>
+    <meta name="description" content="Portfólio da Kunz Studio: tecnologia, sites e jogos com IA." />
+    <meta property="og:title" content="Kunz Studio — Portfólio" />
+    <meta property="og:description" content="Portfólio da Kunz Studio: tecnologia, sites e jogos com IA." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --radius: 0.75rem;
+        --background: oklch(0.975 0.004 85);
+        --foreground: oklch(0.2 0.01 260);
+        --card: oklch(0.99 0.003 85);
+        --primary: oklch(0.22 0.01 260);
+        --primary-foreground: oklch(0.98 0.004 85);
+        --muted: oklch(0.94 0.005 85);
+        --muted-foreground: oklch(0.45 0.01 260);
+        --accent: oklch(0.45 0.12 262);
+        --border: oklch(0.9 0.006 85);
+        --ring: oklch(0.45 0.12 262);
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+      }
+      .dark {
+        color-scheme: dark;
+        --background: oklch(0.13 0.005 260);
+        --foreground: oklch(0.95 0.003 260);
+        --card: oklch(0.17 0.006 260);
+        --primary: oklch(0.55 0.15 262);
+        --primary-foreground: oklch(0.99 0 0);
+        --muted: oklch(0.2 0.006 260);
+        --muted-foreground: oklch(0.72 0.008 260);
+        --accent: oklch(0.7 0.12 262);
+        --border: oklch(1 0 0 / 12%);
+        --ring: oklch(0.7 0.12 262);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--background);
+        color: var(--foreground);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      .skip {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .skip:focus {
+        position: fixed;
+        left: 1rem;
+        top: 1rem;
+        z-index: 60;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+      }
+      .container {
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+      }
+      .serif {
+        font-family: var(--font-serif);
+        font-weight: 500;
+      }
+      .muted {
+        color: var(--muted-foreground);
+      }
+
+      /* botões */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        font-family: inherit;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+      .btn-outline {
+        border-color: var(--border);
+        background: var(--card);
+        color: var(--foreground);
+      }
+      .btn-outline:hover {
+        background: var(--muted);
+      }
+      .btn-sm {
+        padding: 0.5rem 1rem;
+      }
+      .icon {
+        width: 1rem;
+        height: 1rem;
+        flex: none;
+      }
+
+      /* cabeçalho */
+      header {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in oklab, var(--background) 90%, transparent);
+        backdrop-filter: blur(8px);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1rem;
+      }
+      .logo {
+        display: block;
+        line-height: 1;
+        border-radius: 2px;
+      }
+      .logo b {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.875rem;
+        font-weight: 500;
+        letter-spacing: 0.025em;
+      }
+      .logo span {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.6em;
+        color: var(--muted-foreground);
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--foreground);
+        cursor: pointer;
+      }
+      .icon-btn:hover {
+        background: var(--muted);
+      }
+
+      /* painel do celular */
+      .mobile-panel {
+        border-top: 1px solid var(--border);
+        background: var(--background);
+        padding: 1rem 1.25rem;
+      }
+      .panel-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .panel-links a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+      }
+      .panel-links a:hover {
+        background: var(--muted);
+      }
+      .theme-btn {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--foreground);
+        font: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+      .theme-btn:hover {
+        background: var(--muted);
+      }
+
+      /* gaveta do computador */
+      .drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+      }
+      .drawer .overlay {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        padding: 0;
+        background: color-mix(in oklab, var(--foreground) 20%, transparent);
+        cursor: default;
+      }
+      .drawer aside {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: 20rem;
+        max-width: 90vw;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border);
+        background: var(--background);
+        padding: 2rem;
+        overflow-y: auto;
+      }
+      .drawer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2.5rem;
+      }
+
+      main {
+        padding-top: 6rem;
+      }
+      section {
+        scroll-margin-top: 6rem;
+        border-top: 1px solid var(--border);
+        padding-block: 5rem;
+      }
+      #inicio {
+        border-top: 0;
+        padding-block: 5rem;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--muted-foreground);
+      }
+      .eyebrow i {
+        display: block;
+        width: 2rem;
+        height: 1px;
+        background: var(--accent);
+      }
+      .eyebrow .rule-long {
+        width: 4rem;
+        background: var(--border);
+      }
+      h2 {
+        margin-top: 1rem;
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 2.25rem;
+      }
+      .prose {
+        margin-top: 2rem;
+        max-width: 68ch;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        font-size: 1rem;
+        line-height: 1.625;
+        color: var(--muted-foreground);
+      }
+      .hero h1 {
+        margin-top: 1.5rem;
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 3.75rem;
+        line-height: 1.02;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero .cta {
+        margin-top: 2.5rem;
+      }
+
+      /* card do projeto */
+      .project {
+        margin-top: 2.5rem;
+        display: grid;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .project-media {
+        display: grid;
+        place-items: center;
+        min-height: 14rem;
+        background: var(--muted);
+        padding: 2rem;
+      }
+      .project-media img {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+        border-radius: 0.5rem;
+      }
+      .project-body {
+        padding: 1.5rem;
+      }
+      .project-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .project-head h3 {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 1.875rem;
+      }
+      .badge {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+      }
+      .project-body .prose {
+        margin-top: 1.5rem;
+        gap: 1rem;
+        max-width: 65ch;
+      }
+      .project-body .btn {
+        margin-top: 2rem;
+      }
+
+      /* contato */
+      .contact {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .contact a.mail {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 1.5rem;
+        color: var(--foreground);
+        overflow-wrap: anywhere;
+        text-underline-offset: 4px;
+      }
+      .contact a.mail:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+      }
+      .foot {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-block: 2rem;
+        font-size: 0.875rem;
+        color: var(--muted-foreground);
+      }
+      .foot a {
+        align-self: flex-start;
+        border-radius: 0.375rem;
+        text-underline-offset: 4px;
+      }
+      .foot a:hover {
+        color: var(--foreground);
+        text-decoration: underline;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-inline: 2rem;
+        }
+        section,
+        #inicio {
+          padding-block: 7rem;
+        }
+        h2 {
+          font-size: 3rem;
+        }
+        .prose {
+          font-size: 1.125rem;
+        }
+        .hero h1 {
+          font-size: 6rem;
+        }
+        .project-body {
+          padding: 2.5rem;
+        }
+        .contact {
+          flex-direction: row;
+          align-items: center;
+        }
+        .contact a.mail {
+          font-size: 1.875rem;
+        }
+        .contact .btn {
+          align-self: auto;
+        }
+        .foot {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .foot a {
+          align-self: auto;
+        }
+      }
+      @media (min-width: 768px) {
+        .mobile-panel {
+          display: none;
+        }
+        .project {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 767px) {
+        .drawer {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+    <header>
+      <div class="container bar">
+        <a href="#inicio" aria-label="Kunz Studio — ir para o início" class="logo">
+          <b>KUNZ</b>
+          <span>STUDIO</span>
+        </a>
+        <div class="actions">
+          <a href="#contato" class="btn btn-outline btn-sm">Contato</a>
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="menu-painel"
+            aria-label="Abrir menu"
+            class="icon-btn"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path id="menu-icon-path" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="menu-painel" class="mobile-panel" hidden>
+        <nav aria-label="Menu principal">
+          <ul class="panel-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#quem-sou">Quem eu sou?</a></li>
+            <li><a href="#formacao">Formação e Estudos</a></li>
+            <li><a href="#projeto">Meu primeiro projeto</a></li>
+            <li><a href="#networking">Networking e Oportunidades</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-btn" aria-pressed="false">
+          <span>Tema</span>
+          <span class="theme-state muted">Claro</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="drawer" class="drawer" hidden>
+      <button type="button" class="overlay" aria-label="Fechar menu" tabindex="-1"></button>
+      <aside role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="drawer-top">
+          <a href="#inicio" aria-label="Kunz Studio — ir para o início" class="logo">
+            <b>KUNZ</b>
+            <span>STUDIO</span>
+          </a>
+          <button type="button" id="drawer-close" aria-label="Fechar menu" class="icon-btn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Menu principal">
+          <ul class="panel-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#quem-sou">Quem eu sou?</a></li>
+            <li><a href="#formacao">Formação e Estudos</a></li>
+            <li><a href="#projeto">Meu primeiro projeto</a></li>
+            <li><a href="#networking">Networking e Oportunidades</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-btn" aria-pressed="false">
+          <span>Tema</span>
+          <span class="theme-state muted">Claro</span>
+        </button>
+      </aside>
+    </div>
+
+    <main id="conteudo" class="container">
+      <section id="inicio" class="hero">
+        <p class="eyebrow">
+          Kunz Studio <span aria-hidden="true" class="rule-long" style="display:block;width:4rem;height:1px;background:var(--border)"></span>
+        </p>
+        <h1>Kunz <em>Studio</em></h1>
+        <div class="cta">
+          <a
+            href="https://drive.google.com/file/d/12QXOb4mhQwsNfmQqXxaSN08szfVYfYmE/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" />
+            </svg>
+            Baixar currículo
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="quem-sou">
+        <p class="eyebrow"><span aria-hidden="true" class="rule-long" style="display:block;width:2rem;height:1px;background:var(--accent)"></span>Sobre</p>
+        <h2>Quem eu sou?</h2>
+        <div class="prose">
+          <p>
+            Sou um Vibe Coder apaixonado por tecnologia, criatividade e inteligência artificial. Gosto de transformar ideias em realidade, explorando o potencial da IA para criar soluções digitais, desenvolver sites personalizados e experimentar novas possibilidades, como a criação de jogos e experiências interativas.
+          </p>
+        </div>
+      </section>
+
+      <section id="formacao">
+        <p class="eyebrow"><span aria-hidden="true" class="rule-long" style="display:block;width:2rem;height:1px;background:var(--accent)"></span>Trajetória</p>
+        <h2>Formação e Estudos</h2>
+        <div class="prose">
+          <p>
+            Atualmente, sou estudante do Ensino Médio Técnico em Informática, onde estou construindo minha formação e meus conhecimentos na área de tecnologia.
+          </p>
+          <p>
+            Paralelamente, por iniciativa e interesse próprios, venho me aprofundando no universo da inteligência artificial, especialmente em engenharia de prompts e Vibe Coding, buscando aprimorar minha capacidade de orientar as IAs e extrair o máximo de seu potencial.
+          </p>
+          <p>
+            Já desenvolvi e publiquei alguns projetos utilizando inteligência artificial e continuo experimentando, aprendendo e transformando novas ideias em realidade.
+          </p>
+          <p>
+            Também pretendo ampliar meus conhecimentos técnicos, estudando HTML, CSS, JavaScript, TypeScript e, futuramente, Python.
+          </p>
+        </div>
+      </section>
+
+      <section id="projeto">
+        <p class="eyebrow"><span aria-hidden="true" class="rule-long" style="display:block;width:2rem;height:1px;background:var(--accent)"></span>Projeto</p>
+        <h2>Meu primeiro projeto</h2>
+        <article class="project">
+          <div class="project-media">
+            <img src="data:image/png;base64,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" alt="Logotipo do projeto Minha Folha" width="169" height="57" />
+          </div>
+          <div class="project-body">
+            <div class="project-head">
+              <h3>Minha Folha</h3>
+              <span class="badge">Protótipo</span>
+            </div>
+            <div class="prose">
+              <p>É difícil manter a rotina organizada quando listas, notas e lembretes ficam espalhados.</p>
+              <p>
+                O Minha Folha junta tudo em um só lugar: listas e checklists — como a do supermercado — para marcar o que já foi feito, notas livres, rotinas e hábitos, além de calendário com temporizador e despertador para lembrar na hora certa.
+              </p>
+              <p>É uma demonstração publicada para testes — ainda não é um projeto completo.</p>
+            </div>
+            <a href="https://kunzstudio.github.io/Minha-Folha/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Ver demonstração
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-5-5l5 5-5 5" />
+              </svg>
+              <span class="sr-only">(abre em nova aba)</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section id="networking">
+        <p class="eyebrow"><span aria-hidden="true" class="rule-long" style="display:block;width:2rem;height:1px;background:var(--accent)"></span>Conexões</p>
+        <h2>Networking e Oportunidades</h2>
+        <div class="prose">
+          <p>
+            Estou sempre em busca de novos conhecimentos, experiências e desafios que contribuam para meu crescimento pessoal e profissional.
+          </p>
+          <p>
+            Valorizo o networking e busco construir conexões com profissionais, empreendedores e pessoas de diferentes áreas, especialmente dos setores de tecnologia, inovação, marketing e negócios.
+          </p>
+          <p>
+            Acredito que trocar experiências, aprender com pessoas que já alcançaram resultados e conhecer diferentes perspectivas é fundamental para ampliar horizontes e criar novas oportunidades.
+          </p>
+          <p>
+            Também estou em busca de oportunidades no mercado de trabalho que me permitam colocar minhas habilidades em prática, aprender com outras pessoas, colaborar em projetos e construir minha trajetória profissional.
+          </p>
+        </div>
+      </section>
+
+      <section id="contato">
+        <p class="eyebrow"><span aria-hidden="true" class="rule-long" style="display:block;width:2rem;height:1px;background:var(--accent)"></span>E-mail</p>
+        <h2 style="margin-bottom:2rem">Contato</h2>
+        <div class="contact">
+          <a href="mailto:vibekunzstudio@gmail.com" class="mail">vibekunzstudio@gmail.com</a>
+          <button type="button" id="copy-email" class="btn btn-outline" aria-label="Copiar endereço de e-mail">Copiar</button>
+          <span role="status" aria-live="polite" class="sr-only" id="copy-status"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot">
+        <span>Kunz Studio</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var EMAIL = "vibekunzstudio@gmail.com";
+        var root = document.documentElement;
+
+        /* tema */
+        function paintTheme() {
+          var dark = root.classList.contains("dark");
+          document.querySelectorAll(".theme-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", dark ? "true" : "false");
+            b.querySelector(".theme-state").textContent = dark ? "Escuro" : "Claro";
+          });
+        }
+        function toggleTheme() {
+          var next = !root.classList.contains("dark");
+          root.classList.toggle("dark", next);
+          try {
+            localStorage.setItem("theme", next ? "dark" : "light");
+          } catch (e) {}
+          paintTheme();
+        }
+        document.querySelectorAll(".theme-btn").forEach(function (b) {
+          b.addEventListener("click", toggleTheme);
+        });
+        paintTheme();
+
+        /* menu */
+        var toggle = document.getElementById("menu-toggle");
+        var mobilePanel = document.getElementById("menu-painel");
+        var drawer = document.getElementById("drawer");
+        var drawerClose = document.getElementById("drawer-close");
+        var iconPath = document.getElementById("menu-icon-path");
+        var open = false;
+
+        function isDesktop() {
+          return window.matchMedia("(min-width: 768px)").matches;
+        }
+        function setOpen(next) {
+          open = next;
+          toggle.setAttribute("aria-expanded", next ? "true" : "false");
+          toggle.setAttribute("aria-label", next ? "Fechar menu" : "Abrir menu");
+          iconPath.setAttribute("d", next ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16");
+          mobilePanel.hidden = !next;
+          drawer.hidden = !next;
+          if (next) {
+            var panel = isDesktop() ? drawer.querySelector("aside") : mobilePanel;
+            var first = panel.querySelector("a,button");
+            if (first) first.focus();
+          }
+        }
+        toggle.addEventListener("click", function () {
+          setOpen(!open);
+        });
+        drawerClose.addEventListener("click", function () {
+          setOpen(false);
+          toggle.focus();
+        });
+        drawer.querySelector(".overlay").addEventListener("click", function () {
+          setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && open) {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.querySelectorAll(".panel-links a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+
+        /* copiar e-mail */
+        var copyBtn = document.getElementById("copy-email");
+        var copyStatus = document.getElementById("copy-status");
+        var timer;
+        copyBtn.addEventListener("click", function () {
+          function done() {
+            copyBtn.textContent = "Copiado!";
+            copyStatus.textContent = "E-mail copiado";
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyBtn.textContent = "Copiar";
+              copyStatus.textContent = "";
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(done, function () {
+              legacy();
+            });
+          } else {
+            legacy();
+          }
+          function legacy() {
+            var t = document.createElement("textarea");
+            t.value = EMAIL;
+            document.body.appendChild(t);
+            t.select();
+            try {
+              document.execCommand("copy");
+            } catch (e) {}
+            t.remove();
+            done();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
